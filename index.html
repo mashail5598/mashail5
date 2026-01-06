@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عبايات الجمال الراقي</title>
+
+<style>
+/* =====================
+   الأساسيات
+===================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: #faf7f2;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* =====================
+   الهيدر والفوتر
+===================== */
+#header,
+#footer {
+    width: 100%;
+}
+
+/* حجز مساحة للهيدر */
+.page-content {
+    padding-top: 90px; /* ارتفاع الهيدر */
+}
+
+/* =====================
+   البنر
+===================== */
+.banner {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 25px;
+}
+
+.banner-video {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 360px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.banner-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-text {
+    background: #fff;
+    border-radius: 16px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.banner-text h1 {
+    color: #7a1f2b;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.banner-text p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: #555;
+}
+
+/* =====================
+   المحتوى
+===================== */
+main {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    padding: 25px;
+    background: #fff;
+    border-radius: 16px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+    gap: 20px;
+}
+
+.product {
+    border: 1px solid #eee;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0,0,0,.1);
+}
+
+.product h3 {
+    color: #a02c3a;
+    margin-bottom: 8px;
+}
+
+.product p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* =====================
+   الجوال (إصلاح جذري)
+===================== */
+@media (max-width: 768px) {
+
+    .page-content {
+        padding-top: 80px;
+    }
+
+    .banner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 12px;
+    }
+
+    .banner-video {
+        height: 220px;
+    }
+
+    .banner-text {
+        padding: 22px;
+        text-align: center;
+    }
+
+    .banner-text h1 {
+        font-size: 22px;
+    }
+
+    .banner-text p {
+        font-size: 15px;
+    }
+
+    main {
+        margin: 15px;
+        padding: 20px;
+    }
+}
+
+/* دعم آمن لأجهزة iOS */
+@supports(padding: max(0px)) {
+    .page-content {
+        padding-top: calc(90px + env(safe-area-inset-top));
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- الهيدر -->
+<div id="header"></div>
+
+<div class="page-content">
+
+<!-- البنر -->
+<section class="banner">
+    <div class="banner-video">
+        <video autoplay muted loop playsinline preload="metadata">
+            <source src="logo/abaih.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="banner-text">
+        <h1>أناقة تُحاكي ذوقك الرفيع</h1>
+        <p>
+            في عبايات الجمال الراقي، نؤمن أن الأناقة ليست مجرد مظهر،
+            بل إحساس يرافقك في كل خطوة. تصاميم مختارة بعناية
+            وخامات فاخرة تليق بكِ.
+        </p>
+    </div>
+</section>
+
+<!-- المحتوى -->
+<main>
+    <div class="products">
+        <div class="product">
+            <h3>عباية عنابي فاخر</h3>
+            <p>تصميم أنيق بقصة عصرية</p>
+        </div>
+
+        <div class="product">
+            <h3>عباية بيج ناعم</h3>
+            <p>خامة فاخرة ومريحة</p>
+        </div>
+
+        <div class="product">
+            <h3>عباية عنابي متدرج</h3>
+            <p>لمسة فخامة لكل مناسبة</p>
+        </div>
+    </div>
+</main>
+
+</div>
+
+<!-- الفوتر -->
+<div id="footer"></div>
+
+<script>
+/* تحميل الهيدر */
+fetch("header.html")
+.then(r => r.text())
+.then(html => {
+    document.getElementById("header").innerHTML = html;
+});
+
+/* تحميل الفوتر */
+fetch("footer.html")
+.then(r => r.text())
+.then(html => {
+    document.getElementById("footer").innerHTML = html;
+});
+</script>
+
+</body>
+</html>

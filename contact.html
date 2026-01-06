@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا | عبايات الجمال الراقي</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: linear-gradient(to bottom, #f5f5dc, #efe6d0);
+            color: #3a1a1f;
+        }
+
+        #header-placeholder,
+        #footer-placeholder {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #7a1f2b;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #6b4a4f;
+            font-size: 15px;
+        }
+
+        form {
+            display: grid;
+            gap: 18px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #d3c6a8;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #a02c3a;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #7a1f2b, #a02c3a);
+            color: #f5f5dc;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .info {
+            margin-top: 35px;
+            display: grid;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .info span {
+            font-weight: bold;
+            color: #7a1f2b;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 30px 15px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- الشريط العلوي -->
+<div id="header-placeholder"></div>
+
+<!-- محتوى الصفحة -->
+<div class="container">
+    <h1>اتصل بنا</h1>
+    <p class="subtitle">يسعدنا تواصلك معنا، سنرد عليك في أقرب وقت ممكن</p>
+
+    <form id="contactForm">
+        <div>
+            <label>الاسم الكامل</label>
+            <input type="text" required placeholder="اكتب اسمك">
+        </div>
+
+        <div>
+            <label>البريد الإلكتروني</label>
+            <input type="email" required placeholder="example@email.com">
+        </div>
+
+        <div>
+            <label>رسالتك</label>
+            <textarea required placeholder="اكتب رسالتك هنا..."></textarea>
+        </div>
+
+        <button type="submit">إرسال الرسالة</button>
+    </form>
+
+    <div class="info">
+        <div><span>البريد:</span> info@aljamal.com</div>
+        <div><span>الهاتف:</span> 0500000000</div>
+        <div><span>أوقات العمل:</span> يوميًا من 9 ص إلى 10 م</div>
+    </div>
+</div>
+
+<!-- الشريط السفلي -->
+<div id="footer-placeholder"></div>
+
+<script>
+    // تحميل الهيدر
+    fetch("header.html")
+        .then(r => r.text())
+        .then(html => document.getElementById("header-placeholder").innerHTML = html);
+
+    // تحميل الفوتر
+    fetch("footer.html")
+        .then(r => r.text())
+        .then(html => document.getElementById("footer-placeholder").innerHTML = html);
+
+    // نموذج التواصل
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert("تم إرسال رسالتك بنجاح 🌸");
+    });
+</script>
+
+</body>
+</html>
