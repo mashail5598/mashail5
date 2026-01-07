@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>عبايات الجمال الراقي</title>
 
 <style>
 /* =====================
-   الأساسيات
+   إعدادات عامة
 ===================== */
 * {
     box-sizing: border-box;
@@ -19,220 +20,289 @@ body {
     font-family: Tahoma, sans-serif;
     background: #faf7f2;
     color: #333;
-    min-height: 100vh;
 }
 
 /* =====================
-   الهيدر والفوتر
+   الهيدر
 ===================== */
-#header,
-#footer {
+header {
+    position: fixed;
+    top: 0;
+    right: 0;
     width: 100%;
+    height: 88px;
+    background: linear-gradient(135deg, #7a1f2b, #a02c3a);
+    color: #f5f5dc;
+    z-index: 10000;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
 }
 
-/* حجز مساحة للهيدر */
-.page-content {
-    padding-top: 90px; /* ارتفاع الهيدر */
-}
-
-/* =====================
-   البنر
-===================== */
-.banner {
+.header-container {
     max-width: 1200px;
-    margin: 0 auto 30px;
-    padding: 15px;
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 25px;
-}
-
-.banner-video {
-    border-radius: 16px;
-    overflow: hidden;
-    height: 360px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-}
-
-.banner-video video {
-    width: 100%;
     height: 100%;
-    object-fit: cover;
-}
-
-.banner-text {
-    background: #fff;
-    border-radius: 16px;
-    padding: 35px;
+    margin: auto;
+    padding: 0 18px;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    align-items: center;
+    justify-content: space-between;
 }
 
-.banner-text h1 {
+/* الشعار */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #f5f5dc;
+}
+
+.logo-text {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* قائمة */
+nav {
+    display: flex;
+    gap: 10px;
+}
+
+nav a {
+    color: #f5f5dc;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.contact-btn {
+    background: #f5f5dc;
     color: #7a1f2b;
-    font-size: 30px;
-    margin-bottom: 15px;
+    font-weight: bold;
 }
 
-.banner-text p {
-    font-size: 17px;
-    line-height: 1.9;
-    color: #555;
+/* زر الجوال */
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.burger span {
+    width: 24px;
+    height: 3px;
+    background: #f5f5dc;
+}
+
+/* قائمة الجوال */
+.mobile-menu {
+    position: fixed;
+    top: 88px;
+    right: 0;
+    width: 100%;
+    background: #8b2430;
+    padding: 16px;
+    display: none;
+    z-index: 9999;
+}
+
+.mobile-menu.show {
+    display: block;
+}
+
+.mobile-menu a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    text-align: center;
 }
 
 /* =====================
    المحتوى
 ===================== */
 main {
-    max-width: 1200px;
-    margin: 0 auto 60px;
-    padding: 25px;
-    background: #fff;
-    border-radius: 16px;
-}
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
-    gap: 20px;
-}
-
-.product {
-    border: 1px solid #eee;
-    border-radius: 14px;
-    padding: 20px;
-    text-align: center;
-    transition: .3s;
-}
-
-.product:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 14px rgba(0,0,0,.1);
-}
-
-.product h3 {
-    color: #a02c3a;
-    margin-bottom: 8px;
-}
-
-.product p {
-    color: #666;
-    font-size: 14px;
+    padding-top: 88px;
 }
 
 /* =====================
-   الجوال (إصلاح جذري)
+   بانر الفيديو
 ===================== */
-@media (max-width: 768px) {
-
-    .page-content {
-        padding-top: 80px;
-    }
-
-    .banner {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 12px;
-    }
-
-    .banner-video {
-        height: 220px;
-    }
-
-    .banner-text {
-        padding: 22px;
-        text-align: center;
-    }
-
-    .banner-text h1 {
-        font-size: 22px;
-    }
-
-    .banner-text p {
-        font-size: 15px;
-    }
-
-    main {
-        margin: 15px;
-        padding: 20px;
-    }
+.hero {
+    position: relative;
+    width: 100%;
+    height: 65vh;
+    max-height: 520px;
+    overflow: hidden;
+    border-radius: 0 0 28px 28px;
 }
 
-/* دعم آمن لأجهزة iOS */
-@supports(padding: max(0px)) {
-    .page-content {
-        padding-top: calc(90px + env(safe-area-inset-top));
-    }
+.hero video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+}
+
+.hero-content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-box {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(6px);
+    border-radius: 20px;
+    padding: 26px 22px;
+    max-width: 520px;
+    color: #fff;
+}
+
+.hero-box h1 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.hero-box p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =====================
+   المحتوى السفلي
+===================== */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px 16px;
+}
+
+.card {
+    background: #fff;
+    padding: 22px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    color: #8b2430;
+    margin-bottom: 10px;
+}
+
+.items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.item {
+    background: #fff;
+    padding: 18px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+/* =====================
+   تجاوب
+===================== */
+@media (max-width: 768px) {
+    nav { display: none; }
+    .burger { display: flex; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- الهيدر -->
-<div id="header"></div>
+<header>
+    <div class="header-container">
+        <a href="#" class="brand">
+            <img src="logo/logo.jpg" alt="الشعار">
+            <span class="logo-text">عبايات الجمال الراقي</span>
+        </a>
 
-<div class="page-content">
+        <nav>
+            <a href="#">الرئيسية</a>
+            <a href="#">العبايات</a>
+            <a href="#">الألوان</a>
+            <a href="contact.html" class="contact-btn">اتصل بنا</a>
+        </nav>
 
-<!-- البنر -->
-<section class="banner">
-    <div class="banner-video">
-        <video autoplay muted loop playsinline preload="metadata">
-            <source src="logo/abaih.mp4" type="video/mp4">
-        </video>
+        <div class="burger" id="burgerBtn">
+            <span></span><span></span><span></span>
+        </div>
     </div>
+</header>
 
-    <div class="banner-text">
-        <h1>أناقة تُحاكي ذوقك الرفيع</h1>
-        <p>
-            في عبايات الجمال الراقي، نؤمن أن الأناقة ليست مجرد مظهر،
-            بل إحساس يرافقك في كل خطوة. تصاميم مختارة بعناية
-            وخامات فاخرة تليق بكِ.
-        </p>
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#">الرئيسية</a>
+    <a href="#">العبايات</a>
+    <a href="#">الألوان</a>
+    <a href="contact.html">اتصل بنا</a>
+</div>
+
+<main>
+
+<section class="hero">
+    <video autoplay muted loop playsinline>
+        <source src="logo/abaih.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content">
+        <div class="hero-box">
+            <h1>أناقة تحاكي ذوقك الرفيع</h1>
+            <p>
+                عبايات الجمال الراقي تقدم لكِ تصاميم فاخرة،
+                بخامات مختارة بعناية لتمنحك حضورًا راقيًا في كل مناسبة.
+            </p>
+        </div>
     </div>
 </section>
 
-<!-- المحتوى -->
-<main>
-    <div class="products">
-        <div class="product">
-            <h3>عباية عنابي فاخر</h3>
-            <p>تصميم أنيق بقصة عصرية</p>
-        </div>
-
-        <div class="product">
-            <h3>عباية بيج ناعم</h3>
-            <p>خامة فاخرة ومريحة</p>
-        </div>
-
-        <div class="product">
-            <h3>عباية عنابي متدرج</h3>
-            <p>لمسة فخامة لكل مناسبة</p>
-        </div>
-    </div>
-</main>
-
+<div class="container">
+    <section class="card">
+        <h2>تميز لا يُنسى</h2>
+        <p>نحرص على تقديم عبايات تجمع بين الفخامة والراحة.</p>
+    </section>
 </div>
 
-<!-- الفوتر -->
-<div id="footer"></div>
+</main>
 
 <script>
-/* تحميل الهيدر */
-fetch("header.html")
-.then(r => r.text())
-.then(html => {
-    document.getElementById("header").innerHTML = html;
-});
+(function () {
+    const burgerBtn = document.getElementById("burgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
 
-/* تحميل الفوتر */
-fetch("footer.html")
-.then(r => r.text())
-.then(html => {
-    document.getElementById("footer").innerHTML = html;
-});
+    if (burgerBtn && mobileMenu) {
+        burgerBtn.addEventListener("click", function () {
+            mobileMenu.classList.toggle("show");
+        });
+    }
+})();
 </script>
 
 </body>

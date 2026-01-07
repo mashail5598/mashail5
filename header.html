@@ -1,152 +1,188 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>هيدر الموقع</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+<title>هيدر الموقع</title>
 
-        body {
-            font-family: Tahoma, sans-serif;
-        }
+<style>
+/* =======================
+   إعدادات عامة
+======================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        /* ===== الهيدر ===== */
-        header {
-            background: linear-gradient(135deg, #7a1f2b, #a02c3a);
-            color: #f5f5dc;
-            padding: 14px 0;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+body {
+    font-family: Tahoma, sans-serif;
+    background: #faf7f2;
+    padding-top: 86px; /* 🔴 حجز مساحة للهيدر (حل المشكلة) */
+}
 
-            position: sticky;       /* الحل */
-            top: 0;                 /* الحل */
-            z-index: 9999;          /* الحل */
-        }
+/* =======================
+   الهيدر
+======================= */
+header {
+    position: fixed;          /* أفضل من sticky */
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 86px;
+    background: linear-gradient(135deg, #7a1f2b, #a02c3a);
+    color: #f5f5dc;
+    z-index: 10000;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+}
 
-        .header-container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* =======================
+   محتوى الهيدر
+======================= */
+.header-container {
+    max-width: 1200px;
+    height: 100%;
+    margin: auto;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-        /* ===== الشعار ===== */
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: inherit;
-        }
+/* =======================
+   الشعار
+======================= */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
 
-        .brand img {
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background: #fff;
-            border: 2px solid #f5f5dc;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.25);
-        }
+.brand img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #f5f5dc;
+    object-fit: cover;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
 
-        .logo-text {
-            font-size: 22px;
-            font-weight: bold;
-            white-space: nowrap;
-        }
+.logo-text {
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
 
-        /* ===== قائمة الكمبيوتر ===== */
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+/* =======================
+   قائمة الكمبيوتر
+======================= */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-        nav a {
-            color: #f5f5dc;
-            text-decoration: none;
-            font-size: 15px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            transition: all 0.3s ease;
-        }
+nav a {
+    color: #f5f5dc;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
 
-        nav a:hover {
-            background: rgba(245,245,220,0.15);
-        }
+nav a:hover {
+    background: rgba(245,245,220,0.18);
+}
 
-        .contact-btn {
-            background: #f5f5dc;
-            color: #7a1f2b;
-            font-weight: bold;
-        }
+.contact-btn {
+    background: #f5f5dc;
+    color: #7a1f2b;
+    font-weight: bold;
+}
 
-        .contact-btn:hover {
-            background: #ffffff;
-        }
+.contact-btn:hover {
+    background: #ffffff;
+}
 
-        /* ===== زر البرجر ===== */
-        .burger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-        }
+/* =======================
+   زر البرجر
+======================= */
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
 
-        .burger span {
-            width: 26px;
-            height: 3px;
-            background: #f5f5dc;
-            border-radius: 2px;
-        }
+.burger span {
+    width: 26px;
+    height: 3px;
+    background: #f5f5dc;
+    border-radius: 2px;
+}
 
-        /* ===== قائمة الجوال ===== */
-        .mobile-menu {
-            display: none;
-            position: absolute;
-            top: 100%;
-            right: 0;
-            width: 100%;
-            background: linear-gradient(135deg, #7a1f2b, #a02c3a);
-            padding: 20px;
-            z-index: 9999; /* مهم */
-        }
+/* =======================
+   قائمة الجوال
+======================= */
+.mobile-menu {
+    position: fixed;
+    top: 86px;              /* تحت الهيدر مباشرة */
+    right: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #7a1f2b, #a02c3a);
+    padding: 20px;
+    display: none;
+    z-index: 9999;
+}
 
-        .mobile-menu a {
-            display: block;
-            color: #f5f5dc;
-            text-decoration: none;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 8px;
-        }
+.mobile-menu a {
+    display: block;
+    color: #f5f5dc;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+}
 
-        .mobile-menu a:hover {
-            background: rgba(245,245,220,0.15);
-        }
+.mobile-menu a:hover {
+    background: rgba(245,245,220,0.18);
+}
 
-        /* ===== تجاوب ===== */
-        @media (max-width: 768px) {
-            nav {
-                display: none;
-            }
+.mobile-menu.show {
+    display: block;
+}
 
-            .burger {
-                display: flex;
-            }
+/* =======================
+   التجاوب
+======================= */
+@media (max-width: 768px) {
+    nav {
+        display: none;
+    }
 
-            .mobile-menu.show {
-                display: block;
-            }
-        }
-    </style>
+    .burger {
+        display: flex;
+    }
+
+    .logo-text {
+        font-size: 18px;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <header>
     <div class="header-container">
+
+        <!-- الشعار -->
         <a href="index.html" class="brand">
             <img src="logo/logo.jpg" alt="شعار عبايات الجمال الراقي">
             <span class="logo-text">عبايات الجمال الراقي</span>
@@ -160,30 +196,31 @@
             <a href="contact.html" class="contact-btn">اتصل بنا</a>
         </nav>
 
-        <!-- زر البرجر -->
+        <!-- زر الجوال -->
         <div class="burger" id="burgerBtn" aria-label="القائمة">
             <span></span>
             <span></span>
             <span></span>
         </div>
-    </div>
 
-    <!-- قائمة الجوال -->
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html">الرئيسية</a>
-        <a href="#">العبايات</a>
-        <a href="#">الألوان</a>
-        <a href="contact.html" class="contact-btn">اتصل بنا</a>
     </div>
 </header>
 
-<script>
-    const burgerBtn = document.getElementById("burgerBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
+<!-- قائمة الجوال -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">الرئيسية</a>
+    <a href="#">العبايات</a>
+    <a href="#">الألوان</a>
+    <a href="contact.html" class="contact-btn">اتصل بنا</a>
+</div>
 
-    burgerBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("show");
-    });
+<script>
+const burgerBtn = document.getElementById("burgerBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+burgerBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("show");
+});
 </script>
 
 </body>
